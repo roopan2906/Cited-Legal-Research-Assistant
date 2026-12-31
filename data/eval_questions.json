@@ -1,0 +1,322 @@
+[
+  {
+    "id": 1,
+    "question": "What is the short title of the Synthetic Sample Act, 2000?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "1",
+    "expected_source_id": null,
+    "notes": "Short title and commencement section."
+  },
+  {
+    "id": 2,
+    "question": "When does the Synthetic Sample Act, 2000 come into force?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "1",
+    "expected_source_id": null,
+    "notes": "Commencement is covered in Section 1."
+  },
+  {
+    "id": 3,
+    "question": "What compensation is a data controller liable to pay for failing to protect personal data?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43A",
+    "expected_source_id": null,
+    "notes": "Compensation for failure to protect data."
+  },
+  {
+    "id": 4,
+    "question": "How is the compensation amount determined under the data breach provision?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43A",
+    "expected_source_id": null,
+    "notes": "Compensation based on nature and severity of the breach."
+  },
+  {
+    "id": 5,
+    "question": "What is the penalty for improperly disclosing personal data?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43C",
+    "expected_source_id": null,
+    "notes": "Penalty for improper disclosure."
+  },
+  {
+    "id": 6,
+    "question": "How is the fine amount for improper disclosure determined?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43C",
+    "expected_source_id": null,
+    "notes": "Fine depends on nature of disclosure and harm."
+  },
+  {
+    "id": 7,
+    "question": "Can sensitive personal data be processed freely?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "72",
+    "expected_source_id": null,
+    "notes": "Sensitive personal data requires clear legal permit."
+  },
+  {
+    "id": 8,
+    "question": "What protection standard is required for sensitive personal data?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "72",
+    "expected_source_id": null,
+    "notes": "Higher standard and explicit consent required."
+  },
+  {
+    "id": 9,
+    "question": "What due diligence must an intermediary perform to protect personal data?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Due diligence by an intermediary."
+  },
+  {
+    "id": 10,
+    "question": "Which security measures does the intermediary due diligence rule require?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Encryption, access controls, secure storage."
+  },
+  {
+    "id": 11,
+    "question": "What mechanism must a data fiduciary establish for complaints?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Grievance redressal mechanism."
+  },
+  {
+    "id": 12,
+    "question": "How should complaints from data principals be addressed under the rules?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Complaints addressed within a reasonable time."
+  },
+  {
+    "id": 13,
+    "question": "When must a data fiduciary notify the authority about a data breach?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 8",
+    "expected_source_id": null,
+    "notes": "Data breach notification rule."
+  },
+  {
+    "id": 14,
+    "question": "Who must be notified when a data breach occurs under the rules?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 8",
+    "expected_source_id": null,
+    "notes": "Authority and affected data principals."
+  },
+  {
+    "id": 15,
+    "question": "Which section provides for compensation for data protection failure?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43A",
+    "expected_source_id": null,
+    "notes": "References the compensation provision."
+  },
+  {
+    "id": 16,
+    "question": "Where is the penalty for improper disclosure of personal data found?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43C",
+    "expected_source_id": null,
+    "notes": "References the penalty provision."
+  },
+  {
+    "id": 17,
+    "question": "What does the Synthetic Sample Act say about sensitive personal data?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "72",
+    "expected_source_id": null,
+    "notes": "Sensitive personal data protection."
+  },
+  {
+    "id": 18,
+    "question": "What obligations does Rule 3 impose on intermediaries?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Intermediary due diligence obligations."
+  },
+  {
+    "id": 19,
+    "question": "What is the grievance redressal requirement for data fiduciaries?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Grievance redressal mechanism requirement."
+  },
+  {
+    "id": 20,
+    "question": "What does Rule 8 require a fiduciary to do upon a data breach?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 8",
+    "expected_source_id": null,
+    "notes": "Data breach notification obligation."
+  },
+  {
+    "id": 21,
+    "question": "How does the Act define liability for a data controller that fails to protect data?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43A",
+    "expected_source_id": null,
+    "notes": "Liability for failure to protect data."
+  },
+  {
+    "id": 22,
+    "question": "Under which rule is an intermediary required to encrypt personal data?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Encryption is part of due diligence."
+  },
+  {
+    "id": 23,
+    "question": "What access controls does the intermediary rule require?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Access controls are a due diligence measure."
+  },
+  {
+    "id": 24,
+    "question": "What incident reporting duty does an intermediary have?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Incident reporting is a due diligence obligation."
+  },
+  {
+    "id": 25,
+    "question": "What must a fiduciary do to acknowledge a complaint?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Acknowledge receipt of each complaint."
+  },
+  {
+    "id": 26,
+    "question": "How quickly should a grievance be addressed under the rules?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Within a reasonable time."
+  },
+  {
+    "id": 27,
+    "question": "What must a fiduciary do within the prescribed time after a breach?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 8",
+    "expected_source_id": null,
+    "notes": "Notify within the prescribed time."
+  },
+  {
+    "id": 28,
+    "question": "What is the legal effect of the commencement section of the Act?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "1",
+    "expected_source_id": null,
+    "notes": "Commencement provision."
+  },
+  {
+    "id": 29,
+    "question": "Which provision governs compensation for a data breach?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43A",
+    "expected_source_id": null,
+    "notes": "Compensation provision."
+  },
+  {
+    "id": 30,
+    "question": "Which provision sets the fine for improper disclosure?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43C",
+    "expected_source_id": null,
+    "notes": "Fine/penalty provision."
+  },
+  {
+    "id": 31,
+    "question": "Where is the higher protection standard for sensitive data located?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "72",
+    "expected_source_id": null,
+    "notes": "Sensitive data higher standard."
+  },
+  {
+    "id": 32,
+    "question": "What does the due diligence rule require regarding secure storage?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Secure storage is a due diligence measure."
+  },
+  {
+    "id": 33,
+    "question": "What does the grievance rule say about data principal complaints?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Complaints from data principals."
+  },
+  {
+    "id": 34,
+    "question": "What breach notification timeframe does the rule reference?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 8",
+    "expected_source_id": null,
+    "notes": "Prescribed time under the rule set."
+  },
+  {
+    "id": 35,
+    "question": "What remedy does the Act provide for a data principal harmed by a breach?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43A",
+    "expected_source_id": null,
+    "notes": "Compensation remedy for the harmed principal."
+  },
+  {
+    "id": 36,
+    "question": "What does Section 43C of the Synthetic Sample Act address?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "43C",
+    "expected_source_id": null,
+    "notes": "Penalty for improper disclosure."
+  },
+  {
+    "id": 37,
+    "question": "What does Section 72 prohibit regarding sensitive personal data?",
+    "expected_document": "Synthetic Sample Act 2000",
+    "expected_section": "72",
+    "expected_source_id": null,
+    "notes": "Processing prohibition without legal permit."
+  },
+  {
+    "id": 38,
+    "question": "What obligations does Rule 3 place on an intermediary regarding data?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 3",
+    "expected_source_id": null,
+    "notes": "Intermediary data protection obligations."
+  },
+  {
+    "id": 39,
+    "question": "What redressal duty does Rule 5 create for data fiduciaries?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 5",
+    "expected_source_id": null,
+    "notes": "Redressal duty for fiduciaries."
+  },
+  {
+    "id": 40,
+    "question": "What does Rule 8 mandate when a data breach is discovered?",
+    "expected_document": "Synthetic Sample Rules 2021",
+    "expected_section": "Rule 8",
+    "expected_source_id": null,
+    "notes": "Breach discovery mandates notification."
+  }
+]

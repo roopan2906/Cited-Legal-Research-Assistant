@@ -1,0 +1,24 @@
+SYNTHETIC TEST DATA — NOT REAL INDIAN LAW
+This document is a fictional, clearly-labelled sample used only to
+demonstrate the ingestion and retrieval pipeline. It is NOT the
+Information Technology Act, 2000 or any real legislation.
+
+1. Short title and commencement.
+This fictitious act may be called the Synthetic Sample Act, 2000. It shall
+come into force on a day notified by the fictitious authority.
+
+43A. Compensation for failure to protect data.
+A fictitious data controller that fails in its obligation to protect personal
+data shall be liable to pay compensation for the damage caused to the data
+principal. The compensation shall be determined based on the nature and
+severity of the data breach and the harm suffered by the data principal.
+
+43C. Penalty for improper disclosure.
+Whoever improperly discloses personal data shall be punished with a fine. The
+amount of the fine shall depend on the nature of the improper disclosure and
+the harm caused to the data principal.
+
+72. Sensitive personal data.
+Sensitive personal data shall not be processed except where a clear legal
+permit exists. Processing of sensitive personal data requires a higher standard
+of protection and explicit consent of the data principal.

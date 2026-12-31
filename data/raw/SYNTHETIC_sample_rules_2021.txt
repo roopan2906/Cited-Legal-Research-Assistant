@@ -1,0 +1,19 @@
+SYNTHETIC TEST DATA — NOT REAL INDIAN RULES
+This document is a fictional, clearly-labelled sample used only to
+demonstrate the ingestion and retrieval pipeline. It is NOT the official
+rules of any real Indian statute.
+
+Rule 3. Due diligence by an intermediary.
+An intermediary shall perform due diligence to protect personal data. This
+includes encryption, access controls, secure storage and incident reporting
+obligations to the fictitious data protection authority.
+
+Rule 5. Grievance redressal mechanism.
+Every fictitious data fiduciary shall establish a grievance redressal mechanism
+to address complaints from data principals within a reasonable time, and shall
+acknowledge receipt of each complaint promptly.
+
+Rule 8. Data breach notification.
+A fictitious data fiduciary that becomes aware of a data breach shall notify
+the fictitious authority and the affected data principals within the time
+prescribed under this fictitious rule set.
