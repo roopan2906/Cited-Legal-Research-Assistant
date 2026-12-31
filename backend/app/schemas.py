@@ -95,6 +95,11 @@ class DocumentSearchResult(BaseModel):
 
 # ---- Day 3: Research threads ----
 
+class LoginRequest(BaseModel):
+    username: str = Field(..., min_length=1, max_length=255)
+    password: str = Field(..., min_length=1, max_length=255)
+
+
 class ThreadCreate(BaseModel):
     title: str = Field(..., min_length=1, max_length=255)
 
@@ -156,6 +161,7 @@ class EvalQuestionResult(BaseModel):
     expected_document: str
     expected_section: str
     expected_found: bool
+    refused: bool = False
     cited_sections: List[str]
     valid_citations: int
     invalid_citations: int
@@ -166,6 +172,9 @@ class EvalQuestionResult(BaseModel):
 class EvalSummary(BaseModel):
     total_questions: int
     processed: int
+    failed: int = 0
+    refused: int = 0
+    refusal_rate: float = 0.0
     valid_citations: int
     invalid_citations: int
     missing_expected: int
@@ -173,3 +182,6 @@ class EvalSummary(BaseModel):
     expected_section_coverage: float
     results: List[EvalQuestionResult]
     timestamp: str
+    metrics_explanation: dict = {}
+    is_synthetic_fixture: bool = True
+    disclaimer: str = ""

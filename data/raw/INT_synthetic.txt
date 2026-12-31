@@ -1,0 +1,6 @@
+SYNTHETIC
+1. Short title.
+Body one.
+
+55. Integration section.
+Body two for the upload test.

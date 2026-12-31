@@ -18,8 +18,11 @@ An AI-powered legal research assistant for **Indian IT and Data Protection Law**
 - **Backend:** Python 3.11+, FastAPI, SQLAlchemy, SQLite
 - **Retrieval:** BM25 (keyword) + local sentence-transformers embeddings (semantic), fused with Reciprocal Rank Fusion (RRF)
 - **Embeddings:** `sentence-transformers/all-MiniLM-L6-v2` (local, no paid API); automatic offline lexical fallback when the model cannot be downloaded
-- **Frontend:** React (Vite)
+- **Frontend:** React (Vite), served by nginx in the containerised deployment
 - **LLM:** Google Gemini API (optional; extractive fallback when no API key is configured)
+- **Auth:** Optional token-based authentication (disabled by default; enabled via `.env`)
+- **Deployment:** Docker + Docker Compose, plus a shell one-command installer
+- **Testing:** Pytest (147 tests)
 
 ## Project Structure
 ```
@@ -32,20 +35,23 @@ Cited-Legal-Research-Assistant/
 │       ├── database.py     # SQLite engine & session
 │       ├── models.py       # Document, Section, Chunk (+embedding), Thread, Answer, pinned_sections
 │       ├── schemas.py      # Request/response schemas (retrieval_mode, closest_sections, threads, eval)
-│       ├── parser.py       # Legal section parser + section-aware overlapping chunker
-│       ├── ingest.py       # Corpus ingestion + embedding storage
-│       ├── embeddings.py   # Local embedding engine (MiniLM or offline fallback)
-│       ├── retrieval.py    # BM25 + semantic + RRF hybrid retrieval
-│       ├── citation.py     # Citation formatting & verification
-│       ├── qa.py           # Hybrid Q&A pipeline with verified citations & refusal
-│       ├── library.py      # Document library: upload, detail, section tree, search
-│       ├── threads.py      # Research threads + pinned sections
-│       ├── export.py       # Printable research-note (HTML) export
-│       └── evaluation.py   # 40-question evaluation framework
+│           ├── parser.py       # Legal section parser + section-aware overlapping chunker
+│           ├── ingest.py       # Corpus ingestion + embedding storage
+│           ├── embeddings.py   # Local embedding engine (MiniLM or offline fallback)
+│           ├── retrieval.py    # BM25 + semantic + RRF hybrid retrieval
+│           ├── citation.py     # Citation formatting & verification
+│           ├── qa.py           # Hybrid Q&A pipeline with verified citations & refusal
+│           ├── library.py      # Document library: upload, detail, section tree, search
+│           ├── threads.py      # Research threads + pinned sections
+│           ├── export.py       # Printable research-note (HTML) export
+│           ├── evaluation.py   # 40-question evaluation framework (Day 4 metrics)
+│           └── auth.py         # Optional token-based authentication
 ├── data/
 │   ├── raw/                # Place official legal documents (.txt / .pdf) here
 │   └── eval_questions.json # Bundled 40-question synthetic evaluation dataset
 ├── frontend/
+│   ├── Dockerfile          # Frontend build + nginx serving
+│   ├── nginx.conf          # Serves SPA + proxies /api to backend
 │   ├── package.json
 │   ├── vite.config.js
 │   └── src/
@@ -71,12 +77,41 @@ Cited-Legal-Research-Assistant/
 │   ├── test_api.py         # API integration
 │   ├── test_library.py     # Document upload, section tree, search
 │   ├── test_threads.py     # Research threads + pinning
-│   └── test_export_evaluation.py # Export + evaluation framework
+│   ├── test_export_evaluation.py # Export + evaluation framework
+│   ├── test_parser_day4.py         # TXT/MD/HTML/PDF + malformed parser tests
+│   ├── test_citation_refusal_day4.py # Citation + refusal behaviour tests
+│   ├── test_auth_day4.py           # Login, tokens, protected endpoints
+│   ├── test_validation_day4.py     # Input validation + injection safety
+│   └── test_integration_day4.py    # End-to-end flows
+├── backend/Dockerfile      # Backend container image
+├── docker-compose.yml      # One-command deployment
+├── setup.sh                # One-command local install
+├── start.sh                # Start backend + frontend
 ├── .env.example
 └── .gitignore
 ```
 
-## Quick Start (Day 2)
+## Quick Start (Day 4)
+
+### Option A — One command (Docker Compose)
+```bash
+docker compose up --build
+```
+Then open **http://localhost:8080**. The backend is on `:8000` (proxied
+through nginx), the SQLite DB and raw documents persist in a Docker volume,
+and a health check is configured. Auth is off by default, so it runs with
+zero configuration.
+
+### Option B — One command (shell installer, no Docker)
+```bash
+./setup.sh && ./start.sh
+```
+`setup.sh` creates a virtual environment, installs all dependencies, ingests
+the sample corpus and installs frontend dependencies. `start.sh` launches the
+backend (`:8000`) and frontend (`:5173`). Frontend: **http://localhost:5173**.
+
+### Option C — Manual setup
+Follow the steps below for full control.
 
 ### 1. Backend Setup
 ```bash
@@ -133,7 +168,9 @@ internet access** (the embedding engine falls back automatically).
 ## API
 | Method | Endpoint | Description |
 | --- | --- | --- |
-| GET | `/api/health` | Corpus + embedding engine status |
+| GET | `/api/health` | Corpus + embedding engine status (public) |
+| POST | `/api/login` | Obtain an auth token (when auth is enabled) |
+| GET | `/api/auth/status` | Report whether auth is currently required |
 | GET | `/api/dashboard` | Day 3 overview counts (docs, sections, threads, answers, pinned) |
 | GET | `/api/documents` | Ingested legal documents |
 | GET | `/api/documents/{id}` | Document detail with section tree |
@@ -217,6 +254,36 @@ internet access** (the embedding engine falls back automatically).
   sections, and retrieval status. Professional, responsive, with loading,
   empty and error states.
 
+## Day 4 Features
+- **One-command install** — two deployment paths: Docker Compose (`docker
+  compose up --build` → http://localhost:8080) and a shell installer
+  (`./setup.sh && ./start.sh`). Both install dependencies, ingest the corpus,
+  initialise SQLite and start frontend + backend, with a `/api/health`
+  health-check. Missing dependencies/config are handled with clear messages;
+  no secrets are committed (auth is off by default).
+- **Login & auth** — optional token-based authentication. When
+  `AUTH_REQUIRED=true`, `POST /api/login` returns a token used as a
+  `Authorization: Bearer <token>` header on protected endpoints
+  (documents, search, upload, sections, ask, threads, evaluation). Generic
+  401s with no information leak; `/api/health` and `/api/login` stay public.
+- **Reliability** — structured logging, HTTP request logging, and uniform
+  error responses (422 validation, 404/401 HTTP, generic 500) with no stack
+  traces, API keys or passwords exposed. Input sanitisation, file-upload
+  security and DB connection handling applied across the API.
+- **Complete evaluation** — the 40-question framework now reports
+  `processed`, `failed`, `refused`, `refusal_rate`, `citation_accuracy`,
+  `expected_section_coverage`, `valid_citations`, `invalid_citations`,
+  per-question results, `metrics_explanation`, and an explicit
+  `is_synthetic_fixture` flag with a disclaimer. Re-run button, loading and
+  success/failure states. Synthetic results are clearly labelled and must not
+  be claimed as real Indian legal citation accuracy.
+- **Parser hardening** — HTML/`.htm` support (tags stripped, block structure
+  preserved), Markdown and HTML-heading tolerant section matching, and
+  robust handling of empty/invalid/malformed documents.
+- **Expanded test suite** — 147 tests covering parser formats, citation
+  verification & refusal, login/auth/tokens, input validation & injection
+  safety, and end-to-end flows. All tests verify real behaviour and run offline.
+
 ## Configuration (`.env`)
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -228,10 +295,14 @@ internet access** (the embedding engine falls back automatically).
 | `EMBEDDING_MODEL` | `sentence-transformers/all-MiniLM-L6-v2` | Local embedding model |
 | `CHUNK_MAX_CHARS` | `1200` | Max characters per chunk |
 | `CHUNK_OVERLAP` | `150` | Overlap characters between chunks |
+| `AUTH_REQUIRED` | `false` | Enable token auth on protected endpoints |
+| `AUTH_USERNAME` | — | Username for `/api/login` (when auth enabled) |
+| `AUTH_PASSWORD` | — | Password for `/api/login` (when auth enabled) |
+| `AUTH_TOKEN` | — | Bearer token accepted on protected endpoints |
 
 ## 5-Day Roadmap
 - **Day 1:** Project setup, legal section parser, data model, basic cited Q&A thin slice, GitHub push.
 - **Day 2:** Hybrid retrieval (BM25 + local embeddings + RRF), section-level chunking, strict citation verification & evidence-based refusal with closest sections. ✅
 - **Day 3:** Document library & section tree, document upload/ingestion, research threads with pinned sections, printable research-note export, and a 40-question evaluation framework with citation accuracy. ✅
-- **Day 4:** Docker Compose / one-command setup, evaluation dashboard, tests, login & validation.
+- **Day 4:** Docker Compose / one-command setup, login & token auth, reliability & error handling, complete evaluation metrics, parser hardening, expanded test suite. ✅
 - **Day 5:** Manual verification of 20 answers, fixes, CHANGELOG, release ZIP, clean-env test, demo video.

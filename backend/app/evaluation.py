@@ -1,14 +1,17 @@
 """
-Evaluation framework (Day 3).
+Evaluation framework (Day 3 + Day 4).
 
 Loads a bundled dataset of 40 question / expected-section pairs and runs
 each question through the **existing** retrieval + Q&A pipeline. It then
 compares the cited (verified) sections against the expected sections and
 computes:
 
-  * Citation accuracy = (valid cited section refs / total cited refs) × 100
-  * Expected-section coverage = (expected sections found in citations /
-    total expected sections) × 100
+  * Citation accuracy   = (valid cited section refs / total cited refs) × 100
+  * Expected-section   = (expected sections found / total expected) × 100
+    coverage
+  * Refusal rate       = (refused answers / processed questions) × 100
+  * Processed / failed = questions that ran successfully vs. errored
+  * Valid / invalid citation counts
 
 The dataset uses clearly-labelled SYNTHETIC test fixtures. It is NOT real
 Indian law and the reported numbers must not be claimed as real legal
@@ -55,6 +58,8 @@ def run_evaluation(db: Session, limit: int = 0) -> dict:
     total_cited = 0
     valid_cited = 0
     missing_expected = 0
+    refused_count = 0
+    failed_count = 0
 
     for entry in dataset:
         qid = entry["id"]
@@ -63,12 +68,16 @@ def run_evaluation(db: Session, limit: int = 0) -> dict:
         expected_document = entry.get("expected_document", "")
         try:
             ans = answer_question(db, question)
+            refused = bool(ans.refused)
             cites = []
             try:
                 cites = json.loads(ans.citations_json or "[]")
             except Exception:
                 cites = []
+            if refused:
+                refused_count += 1
         except Exception as exc:
+            failed_count += 1
             results.append(
                 {
                     "id": qid,
@@ -76,6 +85,7 @@ def run_evaluation(db: Session, limit: int = 0) -> dict:
                     "expected_document": expected_document,
                     "expected_section": expected_section,
                     "expected_found": False,
+                    "refused": False,
                     "cited_sections": [],
                     "valid_citations": 0,
                     "invalid_citations": 0,
@@ -117,6 +127,7 @@ def run_evaluation(db: Session, limit: int = 0) -> dict:
                 "expected_document": expected_document,
                 "expected_section": expected_section,
                 "expected_found": expected_found,
+                "refused": refused,
                 "cited_sections": cited_labels,
                 "valid_citations": valid,
                 "invalid_citations": len(cites) - valid,
@@ -129,10 +140,14 @@ def run_evaluation(db: Session, limit: int = 0) -> dict:
     processed = len([r for r in results if r["error"] is None])
     total_expected = len(results)
     coverage = ((total_expected - missing_expected) / total_expected * 100) if total_expected else 0.0
+    refusal_rate = (refused_count / processed * 100) if processed else 0.0
 
     return {
         "total_questions": total_expected,
         "processed": processed,
+        "failed": failed_count,
+        "refused": refused_count,
+        "refusal_rate": round(refusal_rate, 2),
         "valid_citations": valid_cited,
         "invalid_citations": total_cited - valid_cited,
         "missing_expected": missing_expected,
@@ -140,4 +155,17 @@ def run_evaluation(db: Session, limit: int = 0) -> dict:
         "expected_section_coverage": round(coverage, 2),
         "results": results,
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "metrics_explanation": {
+            "citation_accuracy": "(valid cited section references / total cited section references) x 100. Measures whether every citation points to a real section in the corpus.",
+            "expected_section_coverage": "(expected sections found in citations / total questions) x 100. Measures whether the right provision was retrieved, independently of citation validity.",
+            "refusal_rate": "(refused answers / processed questions) x 100. Measures how often the system declined to answer for lack of supporting evidence.",
+            "processed": "Questions that ran through the pipeline without an internal error.",
+            "failed": "Questions that raised an error during processing.",
+        },
+        "is_synthetic_fixture": True,
+        "disclaimer": (
+            "This dataset uses clearly-labelled synthetic test fixtures, not real "
+            "Indian law. Results demonstrate the evaluation framework and must not "
+            "be claimed as real legal citation accuracy."
+        ),
     }

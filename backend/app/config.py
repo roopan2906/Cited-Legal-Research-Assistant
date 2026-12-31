@@ -36,5 +36,15 @@ class Settings:
     CHUNK_MAX_CHARS: int = int(os.getenv("CHUNK_MAX_CHARS", "1200").strip() or "1200")
     CHUNK_OVERLAP: int = int(os.getenv("CHUNK_OVERLAP", "150").strip() or "150")
 
+    # Day 4: optional token-based authentication.
+    # Disabled by default (AUTH_REQUIRED=false) so the app runs with no config.
+    # When enabled, a bearer token is required on protected endpoints.
+    AUTH_REQUIRED: bool = os.getenv("AUTH_REQUIRED", "false").strip().lower() in {
+        "1", "true", "yes", "on",
+    }
+    AUTH_USERNAME: str = os.getenv("AUTH_USERNAME", "").strip()
+    AUTH_PASSWORD: str = os.getenv("AUTH_PASSWORD", "").strip()
+    AUTH_TOKEN: str = os.getenv("AUTH_TOKEN", "").strip()
+
 
 settings = Settings()

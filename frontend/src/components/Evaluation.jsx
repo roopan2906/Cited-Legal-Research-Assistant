@@ -29,8 +29,6 @@ export default function Evaluation() {
     }
   }
 
-  const failed = summary?.results?.filter((r) => !r.correct) || []
-
   return (
     <div>
       <h2>Evaluation</h2>
@@ -68,16 +66,24 @@ export default function Evaluation() {
               <div className="stat-label">Processed</div>
             </div>
             <div className="stat-card">
+              <div className="stat-value">{summary.failed}</div>
+              <div className="stat-label">Failed</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">{summary.refused}</div>
+              <div className="stat-label">Refused</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-value">{summary.refusal_rate}%</div>
+              <div className="stat-label">Refusal Rate</div>
+            </div>
+            <div className="stat-card">
               <div className="stat-value">{summary.valid_citations}</div>
               <div className="stat-label">Valid Citations</div>
             </div>
             <div className="stat-card">
               <div className="stat-value">{summary.invalid_citations}</div>
               <div className="stat-label">Invalid Citations</div>
-            </div>
-            <div className="stat-card">
-              <div className="stat-value">{summary.missing_expected}</div>
-              <div className="stat-label">Missing Expected</div>
             </div>
             <div className="stat-card">
               <div className="stat-value">{summary.citation_accuracy}%</div>
@@ -89,12 +95,36 @@ export default function Evaluation() {
             </div>
           </div>
 
+          {summary.disclaimer && (
+            <div className="card warn-card">
+              <strong>Note:</strong> {summary.disclaimer}
+            </div>
+          )}
+
+          {summary.metrics_explanation && (
+            <div className="card">
+              <h3>Metric Explanations</h3>
+              <ul className="metrics-list">
+                {Object.entries(summary.metrics_explanation).map(([k, v]) => (
+                  <li key={k}>
+                    <strong>{k}:</strong> {v}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="card">
             <h3>Question Results</h3>
-            {failed.length === 0 ? (
-              <p className="ok-text">All questions retrieved the expected section.</p>
+            {summary.failed === 0 ? (
+              <p className="ok-text">All questions were processed successfully.</p>
             ) : (
-              <p className="warn">{failed.length} question(s) did not retrieve the expected section.</p>
+              <p className="warn">{summary.failed} question(s) failed during processing.</p>
+            )}
+            {summary.refused > 0 && (
+              <p className="warn">
+                {summary.refused} question(s) were refused (insufficient supporting evidence).
+              </p>
             )}
             <div className="eval-results">
               {summary.results.map((r) => (
@@ -104,6 +134,8 @@ export default function Evaluation() {
                     <span className={`badge ${r.correct ? 'ok-badge-sm' : 'refused'}`}>
                       {r.correct ? 'Expected section found' : 'Expected section not found'}
                     </span>
+                    {r.refused && <span className="badge refused">Refused</span>}
+                    {r.error && <span className="badge retrieval none">Failed</span>}
                   </div>
                   <div className="muted">{r.question}</div>
                   <div className="eval-meta">

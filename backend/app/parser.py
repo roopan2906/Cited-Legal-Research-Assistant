@@ -38,10 +38,32 @@ class ParsedSection:
 #   "Section 43A. Compensation for failure to protect data."
 #   "43A. Compensation for failure to protect data."
 #   "Rule 3. Due diligence by an intermediary."
+#   "## 43A. Compensation."            (Markdown heading)
+#   "<h2>43A. Compensation.</h2>"      (HTML heading, after tag stripping)
+# The optional prefix group absorbs Markdown '#' markers and HTML tags so
+# the same pattern works across plain text, Markdown and stripped HTML.
 SECTION_PATTERN = re.compile(
-    r"^(?:(?P<label>Section|Rule)\s+)?(?P<num>\d+[A-Z]?)\s*[.\-–—:]\s*(?P<heading>[^\n]{2,200})$",
+    r"^(?:(?P<prefix>#*\s*|<[^>]+>\s*)*)"
+    r"(?:(?P<label>Section|Rule)\s+)?"
+    r"(?P<num>\d+[A-Z]?)"
+    r"\s*[.\-–—:]\s*(?P<heading>[^\n]{2,200})$",
     re.MULTILINE,
 )
+
+
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+_HTML_BLOCK_RE = re.compile(r"</(?:p|h[1-6]|li|div|tr)>", re.IGNORECASE)
+
+
+def _extract_text_from_html(html_text: str) -> str:
+    """Strip HTML tags to plain text, preserving block-level line breaks.
+
+    This keeps headings and body paragraphs on separate lines so the section
+    regex can match them reliably. No legal content is rewritten.
+    """
+    text = _HTML_BLOCK_RE.sub("\n", html_text)
+    text = _HTML_TAG_RE.sub("", text)
+    return text
 
 
 def extract_text_from_file(file_path: Path) -> str:
@@ -53,6 +75,10 @@ def extract_text_from_file(file_path: Path) -> str:
     suffix = file_path.suffix.lower()
     if suffix in {".txt", ".md"}:
         return file_path.read_text(encoding="utf-8", errors="ignore")
+    if suffix in {".html", ".htm"}:
+        return _extract_text_from_html(
+            file_path.read_text(encoding="utf-8", errors="ignore")
+        )
     if suffix == ".pdf":
         try:
             from pypdf import PdfReader
@@ -68,8 +94,15 @@ def extract_text_from_file(file_path: Path) -> str:
 
 
 def parse_legal_sections(raw_text: str, default_label: str = "Section") -> List[ParsedSection]:
-    """Split a raw legal Act or Rule text into structured sections."""
+    """Split a raw legal Act or Rule text into structured sections.
+
+    Accepts plain text, Markdown, or HTML. HTML tags are stripped first so
+    headings can be matched uniformly. No legal content is rewritten.
+    """
     normalized = raw_text.replace("\r\n", "\n").replace("\r", "\n").strip()
+    if "<" in normalized and ">" in normalized:
+        normalized = _extract_text_from_html(normalized)
+    normalized = normalized.strip()
     if not normalized:
         return []
 

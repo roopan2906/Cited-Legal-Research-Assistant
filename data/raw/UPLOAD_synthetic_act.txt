@@ -1,0 +1,6 @@
+SYNTHETIC TEST DATA
+1. Short title.
+This is a synthetic uploaded act for testing.
+
+99. Uploaded section.
+A synthetic provision added via the upload endpoint.
